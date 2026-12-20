@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sanremo, tra mare e fiori. · Mina House Sanremo</title>
+  <style>
+    :root{--bg:#f3efe7;--paper:#fffdf9;--accent:#254859;--muted:#526973;--gold:#e1cba5;--gold-dark:#80623b;--border:#ddd8cc;--serif:Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--accent);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+    a{color:#275c73;text-decoration:none;text-underline-offset:3px}
+    a:hover{text-decoration:underline}
+    a:focus-visible,select:focus-visible{outline:3px solid #ad8b54;outline-offset:3px}
+    .wrap{max-width:1184px;margin:auto;padding:20px 26px 36px}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:2px 0 18px}
+    .brand{display:flex;flex-direction:column;line-height:1.04;color:var(--accent);text-decoration:none}
+    .brand:hover{text-decoration:none}
+    .brand strong{font:400 25px/1.12 var(--serif);letter-spacing:-.04em}
+    .brand small{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--gold-dark);font-weight:700;margin-top:5px}
+    .nav{display:flex;gap:18px;align-items:center}
+    .nav a{font-size:13px;font-weight:650;color:var(--accent)}
+    select{appearance:none;min-height:44px;background:#fffdf9;border:1px solid #d5cdbf;border-radius:999px;padding:11px 33px 11px 16px;font:650 13px var(--sans);color:var(--accent);cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2348362e' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-size:10px 7px;background-repeat:no-repeat;background-position:right 13px center}
+    .hero{min-height:350px;border:1px solid var(--border);border-radius:18px;padding:44px 40px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,rgba(255,253,248,.98),rgba(255,253,248,.96) 35%,rgba(255,253,248,.76) 58%,rgba(255,253,248,.08) 100%),url("./sanremo-riviera.webp") center/cover no-repeat;box-shadow:0 10px 34px rgba(33,73,91,.08)}
+    .kicker{color:var(--gold-dark);text-transform:uppercase;font:700 11px/1.4 var(--sans);letter-spacing:.15em;margin:0 0 13px}
+    h1,h2,h3{font-family:var(--serif);color:var(--accent);font-weight:400;line-height:1.16;letter-spacing:-.025em;margin:0}
+    h1{font-size:clamp(42px,5vw,68px);max-width:15ch;text-wrap:balance}
+    .hero p{max-width:43ch;color:#526973;margin:16px 0 21px;font-size:16px}
+    .hero-nav{display:flex;gap:8px;flex-wrap:wrap}
+    .pill{min-height:43px;display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border:1px solid #b4c3c6;background:rgba(255,253,248,.9);border-radius:8px;color:var(--accent);font:650 13px/1.35 var(--sans);text-align:center}
+    .pill:hover{background:#e3eaeb;text-decoration:none}
+    .back{display:inline-flex;align-items:center;gap:8px;margin:17px 0 0;font-size:14px;font-weight:650;color:#275c73;min-height:38px}
+    .back::before{content:"←"}
+    section{margin-top:42px}
+    section h2{font-size:clamp(29px,3vw,40px);margin-bottom:18px}
+    .section-intro{margin:-8px 0 17px;color:var(--muted);max-width:65ch;font-size:15px}
+    .attractions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+    .place{border:1px solid var(--border);border-radius:14px;padding:24px;background:var(--paper);box-shadow:0 5px 16px rgba(33,73,91,.035);min-width:0;display:flex;flex-direction:column}
+    .place.featured{background:linear-gradient(90deg,rgba(255,253,248,.99),rgba(255,253,248,.93) 68%,rgba(255,253,248,.72)),url("./sanremo-riviera.webp") center/cover no-repeat}
+    .place .tag,.address-card .tag{font-size:11px;font-weight:700;color:var(--gold-dark);letter-spacing:.10em;text-transform:uppercase;line-height:1.3;margin-bottom:8px}
+    .place h3,.address-card h3{font-size:25px;margin-bottom:7px;line-height:1.18}
+    .place h3 a,.address-card h3 a{color:var(--accent)}
+    .place .addr,.address-card .addr{font-size:14px;color:#526973;margin:0 0 9px}
+    .place p{margin:0 0 16px;color:#526973;font-size:15px;line-height:1.6;flex:1}
+    .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:auto;align-items:center}
+    .links a{font-size:13px;font-weight:650;min-height:36px;display:inline-flex;align-items:center;gap:5px}
+    .links a:first-child::after{content:"↗";font-size:12px}
+    .links a:last-child::before{content:"⌖";font-size:17px}
+    .directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .address-card{position:relative;min-width:0;border:1px solid var(--border);border-radius:13px;background:var(--paper);padding:19px 22px;display:flex;flex-direction:column}
+    .address-card h3{font-size:23px}
+    .address-card .addr{margin-bottom:5px}
+    .address-card .links{margin-top:auto}.address-card p{color:var(--muted);font-size:14px;line-height:1.55;margin:5px 0 9px;flex:1}.hero{position:relative}.hero .img-note{position:absolute;top:14px;right:14px;background:#173d4dc4;color:white;font-size:10px;padding:4px 8px;border-radius:5px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);padding:11px 18px;border:1px solid var(--accent);border-radius:8px;color:#fffdf9;font:650 14px/1.4 var(--sans);min-height:48px;text-align:center;text-decoration:none;max-width:max-content}
+    .btn:hover{text-decoration:none;background:#214d61}
+    .more{padding:27px 30px;background:var(--paper);border:1px solid var(--border);border-radius:14px}
+    .more h2{font-size:30px;margin-bottom:10px}
+    .more p{font-size:15px;color:var(--muted);margin:0 0 14px;max-width:65ch}
+    .more-actions{display:flex;gap:9px;flex-wrap:wrap}
+    .muted-link{display:inline-flex;align-items:center;min-height:46px;padding:10px 16px;border:1px solid #b4c3c6;border-radius:8px;font-size:14px;font-weight:650;color:var(--accent);background:#f9f6ef;text-align:center}
+    .muted-link:hover{background:#e1e9e9;text-decoration:none}
+    .practical{font-size:13px;color:var(--muted);margin:17px 0 0;}
+    footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+    footer .back{margin:0}
+    footer small{font-size:12px;color:var(--muted)}
+    @media(max-width:700px){
+      .wrap{padding:12px 12px 26px}.top{padding-bottom:12px}
+      .brand strong{font-size:20px}.brand small{font-size:9px;letter-spacing:.11em}
+      .nav>a{display:none}.nav{gap:0}select{font-size:12px;max-width:126px;padding-left:12px}
+      .hero{min-height:340px;padding:30px 21px;background:linear-gradient(90deg,rgba(255,253,248,.96),rgba(255,253,248,.89) 55%,rgba(255,253,248,.68)),url("./sanremo-riviera.webp") 59% center/cover no-repeat}
+      h1{font-size:clamp(39px,10vw,50px)}
+      .hero p{font-size:15px;margin:13px 0 17px}
+      .hero-nav{gap:7px}
+      .pill{font-size:12px;padding:9px 12px}
+      section{margin-top:29px}section h2{margin-bottom:13px}
+      .attractions,.directory{grid-template-columns:1fr;gap:11px}
+      .place{padding:21px 19px}.address-card{padding:17px 19px}
+      .place h3{font-size:25px}
+          .more{padding:24px 19px}.more-actions>*{width:100%;max-width:none;justify-content:center}
+      footer{flex-direction:column;align-items:flex-start;}
+    }
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <a class="brand return-home" href="./index.html?lang=it"><strong>Mina House Sanremo</strong><small>F.G.A. House Solutions</small></a>
+      <nav class="nav" aria-label="Navigazione">
+        <a href="./index.html?lang=it" class="return-home" data-copy="guest">Guida ospiti</a>
+        <select id="lang" aria-label="Lingua"><option value="it">Italiano</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option></select>
+      </nav>
+    </header>
+    <div class="hero"><span class="img-note" data-copy="illustrative">Immagine evocativa</span>
+      <div class="kicker" data-copy="territory">Il territorio</div>
+      <h1 data-copy="title">Sanremo, tra mare e fiori.</h1>
+      <p data-copy="subtitle">Passeggiate sul mare, borghi e sapori liguri.</p>
+      <nav class="hero-nav"><a class="pill" data-copy="see" href="#see">Cosa fare e vedere</a><a class="pill" data-copy="eat" href="#eat">A tavola, a Sanremo</a><a class="pill" data-copy="drinks" href="#drinks">Aperitivi e cocktail</a></nav>
+    </div>
+    <a class="back return-home" data-copy="back" href="./index.html?lang=it">Torna alla guida dell'appartamento</a>
+    <section id="see">
+      <h2 data-copy="see">Cosa fare e vedere</h2>
+      <div class="attractions" id="things"></div>
+      <p class="practical" data-copy="check"></p>
+    </section>
+    <section id="eat">
+      <h2 data-copy="eat">A tavola, a Sanremo</h2>
+      <p class="section-intro" data-copy="eatdesc"></p>
+      <div class="directory" id="dining"></div>
+    </section>
+    <section id="drinks">
+      <h2 data-copy="drinks">Aperitivi e cocktail</h2>
+      <div class="directory" id="pauses"></div>
+    </section>
+    <section class="more" id="more">
+      <h2 data-copy="moretitle"></h2>
+      <p data-copy="more"></p>
+<div class="more-actions"><a class="btn" id="visitSanremo" href="https://www.sanremoliveandlove.it/" target="_blank" rel="noopener noreferrer" data-copy="visit">Sanremo Live &amp; Love</a></div>
+    </section>
+    <footer><a class="back return-home" data-copy="back" href="./index.html?lang=it">Torna alla guida dell'appartamento</a><small>F.G.A. House Solutions · Mina House Sanremo</small></footer>
+  </main>
+  <script src="./local-data.js"></script>
+  <script>
+    const $=id=>document.getElementById(id);
+    const val=(v,lang)=>typeof v==="string"?v:v[lang];
+    const external=(text,url)=>{const a=document.createElement("a");a.textContent=text;a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a};
+    const field=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
+    function makeCard(item,lang,type,i){
+      const el=field("article",type==="thing"?"place"+(i===0?" featured":""):"address-card");
+      const title=field("h3");title.append(external(val(item.name,lang),item.url));
+      el.append(field("div","tag",LOCAL.ui[item.cat][lang]),title,field("div","addr",item.address));
+      if(item.desc)el.append(field("p","",item.desc[lang]));
+      const links=field("div","links");
+      links.append(external(LOCAL.ui[type==="thing"?"info":"website"][lang],item.url),external(LOCAL.ui.map[lang],"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(item.mapquery)));
+      el.append(links);return el;
+    }
+    function render(lang){
+      lang=LANGS.includes(lang)?lang:"it";
+      document.documentElement.lang=lang;
+      document.title=LOCAL.ui.title[lang]+" · Mina House Sanremo";
+      $("lang").value=lang;$("lang").setAttribute("aria-label",LOCAL.ui.lang[lang]);
+      document.querySelectorAll("[data-copy]").forEach(n=>n.textContent=LOCAL.ui[n.dataset.copy][lang]);
+      document.querySelectorAll(".return-home").forEach(a=>a.href="./index.html?lang="+lang);
+      for(const [id,items,type] of [["things",LOCAL.things,"thing"],["dining",LOCAL.dining,"dining"],["pauses",LOCAL.pauses,"pauses"]]){
+        $(id).replaceChildren(...items.map((item,i)=>makeCard(item,lang,type,i)));
+      }
+      try{const u=new URL(location.href);u.searchParams.set("lang",lang);history.replaceState(null,"",u.href);}catch(e){}
+    }
+    $("lang").addEventListener("change",e=>render(e.target.value));
+    render(new URLSearchParams(location.search).get("lang")||"it");
+  </script>
+</body>
+</html>

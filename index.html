@@ -5,375 +5,155 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mina House Sanremo - Guest Guide</title>
   <style>
-    :root {
-      --bg: #eef0f4;
-      --card: #f7f7f8;
-      --text: #18213c;
-      --muted: #6b7890;
-      --border: #273454;
-      --primary: #0f1b3d;
-      --primary-hover: #162754;
-      --shadow: 0 8px 24px rgba(15, 27, 61, 0.08);
-      --radius-xl: 26px;
-      --radius-lg: 20px;
-      --radius-md: 18px;
-    }
+:root {
+ --bg:#f3efe7;--paper:#fffdf9;--text:#254859;--muted:#526973;--border:#ddd8cc;
+ --primary:#275c73;--primary-hover:#214d61;--gold:#e1cba5;--gold-dark:#80623b;--dark:#254859;
+ --shadow:0 6px 26px rgba(33,73,91,.07);--radius:15px;
+ --serif:Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;color:var(--text);background:var(--bg);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1184px;margin:0 auto;padding:20px 26px 35px}
+a{color:var(--primary);text-underline-offset:3px}a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #ad8b54;outline-offset:3px}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:2px 0 18px}
+.site-brand{display:flex;flex-direction:column;line-height:1.04;color:var(--text);text-decoration:none}
+.site-brand:hover{text-decoration:none}.site-brand strong{font:400 25px/1.12 var(--serif);letter-spacing:-.04em}
+.site-brand small{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--gold-dark);font-weight:700;margin-top:5px}
+.site-nav{display:flex;gap:20px;align-items:center}.site-nav>a{font-size:13px;font-weight:650;color:var(--text);text-decoration:none}
+.language-menu{appearance:none;min-height:44px;background:var(--paper);border:1px solid #bcc7c8;border-radius:999px;padding:11px 33px 11px 16px;font:650 13px var(--sans);color:var(--text);cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2348362e' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-size:10px 7px;background-repeat:no-repeat;background-position:right 13px center}
+.hero{display:grid;grid-template-columns:52% 48%;min-height:420px;overflow:hidden;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:20px}
+.hero-media{position:relative;min-width:0;background:#d9c4aa;min-height:420px}
+.hero-media img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;display:block}
+.hero-fallback{position:absolute;inset:0;background:linear-gradient(125deg,#d9c4aa,#986346);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#4a3429;font:26px var(--serif)}
+.hero-content{background:var(--dark);color:#fffdf9;padding:39px 32px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.17;letter-spacing:-.027em;margin:0}
+h1{font-size:clamp(35px,4.35vw,57px);text-wrap:balance;color:#fffdf9}
+h2{font-size:clamp(27px,3vw,37px)}h3{font-size:25px}p{margin:0}
+.subtitle{color:#f3f5f2;font-size:16px}.hero-content #subtitle-1{order:-1;color:#e1cba5;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:0 0 13px}
+.space-top{margin-top:17px}
+.button-grid{display:flex;flex-wrap:wrap;gap:8px}.primary-grid{margin-top:24px}.docs-grid{margin-top:9px}
+.action-btn,.doc-btn,.mini-btn{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:11px 16px;border:1px solid var(--primary);border-radius:8px;font:650 14px/1.35 var(--sans);text-align:center;text-decoration:none;transition:background .16s ease}
+.action-btn{background:var(--primary);color:var(--paper)}.action-btn:hover{background:var(--primary-hover);text-decoration:none}
+.doc-btn,.mini-btn{background:transparent;color:var(--primary);border-color:#a9bfc4}.doc-btn:hover,.mini-btn:hover{background:#e4ecec;text-decoration:none}
+.hero .primary-grid a{flex:1 1 124px;background:var(--gold);border-color:var(--gold);color:#213f4d}.hero .primary-grid a:hover{background:#eddbbe}
+.hero .docs-grid a{flex:1 1 120px;border-color:#7394a1;color:#fffdf9;font-size:13px;padding:10px 12px}.hero .docs-grid a:hover{background:#37647a}
+.hidden{display:none!important}
+.card{margin:0 0 14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--paper);padding:24px 28px;box-shadow:var(--shadow)}
+.card h2{margin-bottom:12px}
 
-    * {
-      box-sizing: border-box;
-    }
 
-    html {
-      scroll-behavior: smooth;
-    }
+.section-intro,.muted,.note{color:var(--muted)}
+.info-grid,.useful-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 34px}
+.info-stack,.stack{display:grid;gap:14px}.info-item,.useful-item{min-width:0;border-bottom:1px solid #e1e6e2;padding:5px 0 12px;overflow-wrap:anywhere}
+.info-item:last-child,.useful-item:last-child{border-bottom:0}
+.label{display:block;color:var(--gold-dark);font-size:11px;font-weight:750;letter-spacing:.10em;text-transform:uppercase;margin-bottom:4px}
+.value{font-size:17px;font-weight:650}.note,.muted{font-size:14px}
+#info-card h2,#useful-card h2{font-size:24px;margin-bottom:16px}
+#useful-card .value{font-size:15px}.useful-actions,.explore-actions,.ecosystem-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.mini-btn{font-size:13px;padding:9px 12px}.explore-actions a{flex:1 1 160px}
+ul{margin:0;padding-left:22px}li+li{margin-top:8px}li a{overflow-wrap:anywhere}
+.accordion-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0;border:0;background:none;color:var(--text);text-align:left;cursor:pointer}
+.accordion-title{font:400 clamp(24px,2.65vw,31px)/1.2 var(--serif);letter-spacing:-.025em}
+.accordion-icon{flex:0 0 34px;width:34px;height:34px;border-radius:50%;border:1px solid #b8c5c6;display:grid;place-items:center;font:23px/1 var(--sans);color:var(--primary)}
+.accordion-panel{margin-top:16px}.accordion-panel>h2{display:none}.card.collapsed .accordion-panel{display:none}.card.collapsed .accordion-icon{transform:rotate(-90deg)}
+.power-card{background:#fff7f1;border-left:3px solid #a34a36}.power-card .accordion-title,.power-card .accordion-icon{color:#923e30}
+.laundry-photo-link{display:block;max-width:560px;margin:18px auto 0;border-radius:12px;overflow:hidden;cursor:zoom-in}.laundry-photo-link img{display:block;width:100%;height:auto}.laundry-photo-hint{text-align:center;font-size:14px;color:var(--muted);margin:8px 0 0}
+#groceries-card .section-intro{margin-bottom:13px}
+.territory{padding:27px 0 15px}.territory h2{margin:0 0 15px}.territory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.feature{display:flex;flex-direction:column;justify-content:flex-end;min-height:350px;padding:26px;isolation:isolate;position:relative;overflow:hidden;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid #d5c6b7;color:#fffdf9;background:#254859 center/cover no-repeat;text-decoration:none}
+.feature::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,53,69,.02),rgba(18,53,69,.28) 32%,rgba(18,53,69,.90) 79%,rgba(18,53,69,.96))}
+.feature:hover{text-decoration:none}.feature:hover::before{background:linear-gradient(180deg,rgba(18,53,69,.02),rgba(18,53,69,.35) 32%,rgba(18,53,69,.94) 79%,rgba(18,53,69,.99))}
+.feature-city{background-image:url("./sanremo-riviera.webp")}
+.feature h3{color:#fffdf9;font-size:clamp(30px,3.3vw,40px);margin:0 0 8px}.feature p{font-size:15px;color:#f7ede4;max-width:43ch;margin:0 0 14px}
+.feature-label,.feature-link{font-weight:650;color:#f1d8b0}.feature-label{text-transform:uppercase;letter-spacing:.13em;font-size:11px;margin:0 0 9px}.feature-link{font-size:14px}.feature-link::after{content:" →"}
+.image-note{position:absolute;top:14px;right:14px;border-radius:5px;background:#173d4dc4;color:white;font-size:10px;padding:4px 8px}
+.explore-card{padding:26px 28px}.explore-card .explore-actions{max-width:500px}.ecosystem-card{text-align:center;padding:35px 28px;background:linear-gradient(120deg,#fffdf9,#e6eeed)}
+.ecosystem-kicker{font-size:11px;color:var(--gold-dark);text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin:0 0 9px}.ecosystem-text{color:var(--muted);max-width:62ch;margin:auto}.ecosystem-actions{justify-content:center}
+@media(max-width:850px){.hero{grid-template-columns:49% 51%}.hero-content{padding:30px 24px}.hero-media{min-height:365px}.site-nav{gap:12px}.feature{min-height:320px;padding:22px}}
+@media(max-width:700px){.wrap{padding:12px 12px 26px}.site-header{padding-bottom:12px;gap:8px}.site-brand strong{font-size:20px}.site-brand small{font-size:9px;letter-spacing:.11em}.site-nav>a{display:none}.site-nav{gap:0}.language-menu{font-size:12px;max-width:126px;padding-left:12px}.hero{grid-template-columns:1fr;min-height:0;margin-bottom:14px}.hero-media{min-height:235px;height:235px}.hero-content{padding:27px 20px}h1{font-size:clamp(34px,8.5vw,47px)}.hero .docs-grid a{flex:1 1 100%;min-height:43px}.card{padding:20px 19px;margin-bottom:12px}.info-grid,.useful-grid{grid-template-columns:1fr;gap:12px}.info-stack,.stack{gap:9px}.info-item{padding:3px 0 10px}.info-stack:first-child .info-item:last-child{border-bottom:1px solid #e1e6e2}.territory{padding:18px 0 12px}.territory-grid{grid-template-columns:1fr;gap:13px}.feature{min-height:305px;padding:22px}.explore-actions a{flex:1 1 100%}.ecosystem-card{padding:28px 20px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-    }
+/* V2 — compact instruction tiles, inspired by the established FGA guide layout. */
+.hero .docs-grid a {
+  flex: 1 1 calc(50% - 4px);
+  min-height: 44px;
+  padding: 8px 11px;
+  font-size: 13px;
+}
+.instructions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+  align-items: stretch;
+}
+.instructions-grid > .card {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border-radius: 12px;
+}
+.instructions-grid > .card:not(.collapsed) { grid-column: 1 / -1; }
+.instructions-grid .accordion-toggle {
+  min-height: 64px;
+  padding: 13px 20px;
+  gap: 12px;
+  border-radius: 11px;
+}
+.instructions-grid .collapsed .accordion-toggle { height: 100%; }
+.instructions-grid .accordion-title {
+  font: 400 clamp(18px, 1.9vw, 23px)/1.25 var(--serif);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.instructions-grid .accordion-icon {
+  flex-basis: 28px;
+  width: 28px;
+  height: 28px;
+  font-size: 18px;
+  background: #e8efeb;
+}
+.instructions-grid .power-card .accordion-icon { background: #fae7dc; }
+.instructions-grid .accordion-toggle:hover { background: #f0f3ef; }
+.instructions-grid .power-card .accordion-toggle:hover { background: #fceee4; }
+.instructions-grid .accordion-panel {
+  margin: 0;
+  padding: 18px 22px 22px;
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 700px) {
+  .instructions-grid { gap: 9px; margin-bottom: 12px; }
+  .instructions-grid .accordion-toggle { min-height: 60px; padding: 11px 12px; gap: 7px; }
+  .instructions-grid .accordion-title { font-size: 18px; line-height: 1.25; }
+  .instructions-grid .accordion-icon { flex-basis: 24px; width: 24px; height: 24px; font-size: 16px; }
+  .instructions-grid .accordion-panel { padding: 15px 16px 18px; }
+  .hero .docs-grid a { flex-basis: calc(50% - 4px); font-size: 12px; min-height: 44px; }
+}
+@media (max-width: 379px) {
+  .instructions-grid { grid-template-columns: minmax(0, 1fr); }
+}
 
-    .wrap {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 22px;
-    }
+.hero-media{background:#d3d9d4}.hero-media img{object-position:center}
+.hero-content .subtitle{margin-top:12px}.hero-content #subtitle-1{margin-top:0}
+.territory-grid{grid-template-columns:1fr}
+.feature-city{min-height:320px;justify-content:center;padding:35px 36px;background-position:65% center}
+.feature-city::before{background:linear-gradient(90deg,rgba(18,53,69,.96),rgba(18,53,69,.88) 35%,rgba(18,53,69,.48) 64%,rgba(18,53,69,.08))}
+.feature-city:hover::before{background:linear-gradient(90deg,rgba(18,53,69,.98),rgba(18,53,69,.9) 35%,rgba(18,53,69,.55) 64%,rgba(18,53,69,.1))}
+.feature-city p{max-width:45ch}.feature-city h3{max-width:17ch;font-size:clamp(34px,4vw,48px)}
+.instructions-grid .accordion-toggle[aria-expanded=true] .accordion-icon{transform:none}
+.card.collapsed .accordion-icon{transform:none}.accordion-panel[hidden]{display:none!important}
+.accordion-panel p+p{margin-top:10px}
+.highlight-card{background:#fcf7ed;border-left:3px solid #b89459}
+.highlight-card .accordion-title,.highlight-card .accordion-icon{color:#805e30}
+.highlight-card .accordion-icon{background:#f4ead7;border-color:#d8c49d}
+.instructions-grid .highlight-card .accordion-toggle:hover{background:#f7efdf}
+#utility-card{margin-top:14px}#utility-card ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 22px}
+#utility-card li+li{margin:0}#utility-card h2{font-size:27px}
+.explore-card .action-btn{min-height:44px}
+@media(max-width:700px){.hero .primary-grid a{flex-basis:calc(50% - 4px);min-height:44px;padding:8px 11px;font-size:13px}.feature-city{min-height:280px;padding:23px;background-position:65% center}.feature-city::before{background:linear-gradient(90deg,rgba(18,53,69,.93),rgba(18,53,69,.76) 60%,rgba(18,53,69,.32))}#utility-card ul{grid-template-columns:1fr}}
 
-    .hero {
-      background: var(--card);
-      border-radius: var(--radius-xl);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      margin-bottom: 22px;
-    }
-
-    .hero img {
-      width: 100%;
-      height: 320px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .hero-content {
-      padding: 28px;
-    }
-
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(34px, 5vw, 56px);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-    }
-
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 18px;
-    }
-
-    .space-top {
-      margin-top: 18px;
-    }
-
-    .button-grid {
-      display: grid;
-      gap: 14px;
-    }
-
-    .lang-grid {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      margin-top: 26px;
-    }
-
-    .lang-btn,
-    .action-btn,
-    .doc-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      min-height: 62px;
-      padding: 14px 18px;
-      border-radius: 22px;
-      font-size: 16px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: 0.2s ease;
-      cursor: pointer;
-    }
-
-    .lang-btn {
-      background: transparent;
-      color: var(--text);
-      border: 2px solid var(--border);
-    }
-
-    .lang-btn:hover,
-    .lang-btn.active {
-      background: #e9edf5;
-    }
-
-    .primary-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      margin-top: 22px;
-    }
-
-    .action-btn {
-      background: var(--primary);
-      color: #fff;
-      border: 2px solid var(--border);
-    }
-
-    .action-btn:hover {
-      background: var(--primary-hover);
-    }
-
-    .docs-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      margin-top: 14px;
-    }
-
-    .doc-btn {
-      background: transparent;
-      color: var(--text);
-      border: 2px solid var(--border);
-    }
-
-    .doc-btn:hover {
-      background: #eef2f8;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow);
-      padding: 28px;
-      margin-bottom: 22px;
-    }
-
-    .accordion-card {
-      padding: 0;
-      overflow: hidden;
-    }
-
-    .highlight-card {
-      border: 2px solid #d6b458;
-      background: #fffaf0;
-    }
-
-    .highlight-card .accordion-icon {
-      border-color: #b8860b;
-    }
-
-    .accordion-toggle {
-      width: 100%;
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 22px 28px;
-      border: 0;
-      background: transparent;
-      color: var(--text);
-      font: inherit;
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .accordion-title {
-      font-size: 28px;
-      font-weight: 700;
-      line-height: 1.15;
-    }
-
-    .accordion-icon {
-      width: 34px;
-      height: 34px;
-      flex: 0 0 34px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid var(--border);
-      border-radius: 999px;
-      font-size: 24px;
-      line-height: 1;
-      font-weight: 500;
-      transition: 0.2s ease;
-    }
-
-    .accordion-toggle[aria-expanded="true"] .accordion-icon {
-      transform: rotate(45deg);
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .accordion-panel {
-      padding: 0 28px 28px;
-    }
-
-    .accordion-panel[hidden] {
-      display: none;
-    }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 34px;
-    }
-
-    .info-stack {
-      display: grid;
-      gap: 24px;
-    }
-
-    .info-item .label {
-      display: block;
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .info-item .value {
-      font-size: 17px;
-      color: var(--text);
-      margin-bottom: 2px;
-    }
-
-    .info-item .note {
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    h2 {
-      margin: 0 0 12px;
-      font-size: 28px;
-      letter-spacing: -0.02em;
-    }
-
-    h3 {
-      margin: 0 0 10px;
-      font-size: 20px;
-    }
-
-    ul {
-      margin: 0;
-      padding-left: 22px;
-    }
-
-    li + li {
-      margin-top: 8px;
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .ecosystem-card {
-      text-align: center;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-    }
-
-    .ecosystem-kicker {
-      display: inline-block;
-      margin-bottom: 10px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid #fed7aa;
-      background: #fff7ed;
-      color: #9a3412;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .ecosystem-title {
-      margin-bottom: 12px;
-    }
-
-    .ecosystem-text {
-      max-width: 640px;
-      margin: 0 auto 18px;
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    .ecosystem-actions {
-      max-width: 360px;
-      margin: 0 auto;
-    }
-
-    @media (max-width: 900px) {
-      .docs-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .info-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-    }
-
-    @media (max-width: 700px) {
-      .wrap {
-        padding: 14px;
-      }
-
-      .hero img {
-        height: 220px;
-      }
-
-      .hero-content,
-      .card {
-        padding: 20px;
-      }
-
-      .accordion-card {
-        padding: 0;
-      }
-
-      .accordion-toggle {
-        min-height: 64px;
-        padding: 18px 20px;
-      }
-
-      .accordion-title {
-        font-size: 23px;
-      }
-
-      .accordion-panel {
-        padding: 0 20px 20px;
-      }
-
-      .primary-grid,
-      .docs-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .lang-grid {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 8px;
-      }
-
-      .lang-btn {
-        min-height: 48px;
-        padding: 10px 6px;
-        font-size: 12px;
-        border-radius: 16px;
-      }
-
-      h2 {
-        font-size: 24px;
-      }
-    }
-  </style>
+</style>
 </head>
 <body>
   <noscript>
@@ -382,21 +162,17 @@
     </div>
   </noscript>
 
-  <div class="wrap">
-    <section class="hero">
-      <img id="cover-image" src="" alt="">
+  <div class="wrap" id="top">
+<header class="site-header"><a class="site-brand" href="#top"><strong>Mina House</strong><small>F.G.A. House Solutions</small></a>
+<nav class="site-nav" aria-label="Navigation"><a id="local-top-link" href="./local-guide.html?lang=it"></a><select class="language-menu" id="languageMenu" aria-label="Lingua"><option value="it">Italiano</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option></select></nav></header>
+    <section class="hero" id="stay">
+      <div class="hero-media"><img id="cover-image" src="cover.jpg" alt="Mina House Sanremo"></div>
       <div class="hero-content">
         <h1 id="apartment-name"></h1>
         <p class="subtitle" id="subtitle-1"></p>
         <p class="subtitle space-top" id="subtitle-2"></p>
 
-        <div class="button-grid lang-grid">
-          <button type="button" class="lang-btn" data-lang="it">Italiano</button>
-          <button type="button" class="lang-btn" data-lang="en">English</button>
-          <button type="button" class="lang-btn" data-lang="de">Deutsch</button>
-          <button type="button" class="lang-btn" data-lang="fr">Français</button>
-          <button type="button" class="lang-btn" data-lang="es">Español</button>
-        </div>
+        
 
         <div class="button-grid primary-grid">
           <a class="action-btn" id="map-btn" href="#" target="_blank" rel="noopener noreferrer"></a>
@@ -412,12 +188,9 @@
       </div>
     </section>
 
-    <section class="card accordion-card" id="info-card">
-      <button class="accordion-toggle" type="button" aria-expanded="false" aria-controls="info-panel">
-        <span class="accordion-title" id="info-title"></span>
-        <span class="accordion-icon" aria-hidden="true">+</span>
-      </button>
-      <div class="accordion-panel" id="info-panel" hidden>
+    <section class="card" id="info-card">
+      <h2 id="info-title"></h2>
+      <div id="info-panel">
         <div class="info-grid">
         <div class="info-stack">
           <div class="info-item" id="address-item">
@@ -459,7 +232,8 @@
       </div>
     </section>
 
-    <section class="card accordion-card" id="access-card">
+    <div class="instructions-grid">
+    <section class="card accordion-card collapsed" id="access-card">
       <button class="accordion-toggle" type="button" aria-expanded="false" aria-controls="access-panel">
         <span class="accordion-title" id="access-title"></span>
         <span class="accordion-icon" aria-hidden="true">+</span>
@@ -470,7 +244,7 @@
       </div>
     </section>
 
-    <section class="card accordion-card" id="rules-card">
+    <section class="card accordion-card collapsed" id="rules-card">
       <button class="accordion-toggle" type="button" aria-expanded="false" aria-controls="rules-panel">
         <span class="accordion-title" id="rules-title"></span>
         <span class="accordion-icon" aria-hidden="true">+</span>
@@ -480,7 +254,7 @@
       </div>
     </section>
 
-    <section class="card accordion-card" id="washer-card">
+    <section class="card accordion-card collapsed" id="washer-card">
       <button class="accordion-toggle" type="button" aria-expanded="false" aria-controls="washer-panel">
         <span class="accordion-title" id="washer-title"></span>
         <span class="accordion-icon" aria-hidden="true">+</span>
@@ -490,7 +264,7 @@
       </div>
     </section>
 
-    <section class="card accordion-card highlight-card" id="tourist-tax-card">
+    <section class="card accordion-card collapsed highlight-card" id="tourist-tax-card">
       <button class="accordion-toggle" type="button" aria-expanded="false" aria-controls="tourist-tax-panel">
         <span class="accordion-title" id="tourist-tax-title"></span>
         <span class="accordion-icon" aria-hidden="true">+</span>
@@ -501,7 +275,7 @@
       </div>
     </section>
 
-    <section class="card accordion-card" id="waste-card">
+    <section class="card accordion-card collapsed" id="waste-card">
       <button class="accordion-toggle" type="button" aria-expanded="false" aria-controls="waste-panel">
         <span class="accordion-title" id="waste-title"></span>
         <span class="accordion-icon" aria-hidden="true">+</span>
@@ -512,7 +286,7 @@
       </div>
     </section>
 
-    <section class="card accordion-card" id="checkout-card">
+    <section class="card accordion-card collapsed" id="checkout-card">
       <button class="accordion-toggle" type="button" aria-expanded="false" aria-controls="checkout-panel">
         <span class="accordion-title" id="checkout-title"></span>
         <span class="accordion-icon" aria-hidden="true">+</span>
@@ -522,31 +296,21 @@
       </div>
     </section>
 
-    <section class="card accordion-card hidden" id="suggestions-card">
-      <button class="accordion-toggle" type="button" aria-expanded="false" aria-controls="suggestions-panel">
-        <span class="accordion-title" id="suggestions-title"></span>
-        <span class="accordion-icon" aria-hidden="true">+</span>
-      </button>
-      <div class="accordion-panel" id="suggestions-panel" hidden>
+    </div>
 
-      <div id="restaurants-block">
-        <h3 id="restaurants-title"></h3>
-        <ul id="restaurants-list"></ul>
-      </div>
-
-      <div id="attractions-block">
-        <h3 id="attractions-title" style="margin-top:20px;"></h3>
-        <ul id="attractions-list"></ul>
-      </div>
-      </div>
+    <section class="territory" id="territory">
+      <h2 id="territory-title"></h2>
+      <div class="territory-grid"><a class="feature feature-city" id="local-guide-link" href="./local-guide.html?lang=it"><span class="image-note" id="city-image-note"></span><h3 id="city-title"></h3><p id="city-text"></p><span class="feature-link" id="city-cta"></span></a></div>
     </section>
 
-    <section class="card accordion-card" id="utility-card">
-      <button class="accordion-toggle" type="button" aria-expanded="false" aria-controls="utility-panel">
-        <span class="accordion-title" id="utility-title"></span>
-        <span class="accordion-icon" aria-hidden="true">+</span>
-      </button>
-      <div class="accordion-panel" id="utility-panel" hidden>
+    <section class="card explore-card" id="events-card">
+      <h2 id="events-title"></h2><p class="section-intro" id="events-text"></p>
+      <div class="explore-actions"><a class="action-btn" id="events-link" href="https://www.sanremoliveandlove.it/" target="_blank" rel="noopener noreferrer">Sanremo Live &amp; Love</a></div>
+    </section>
+
+    <section class="card" id="utility-card">
+      <h2 id="utility-title"></h2>
+      <div id="utility-panel">
         <ul id="utility-list"></ul>
       </div>
     </section>
@@ -561,6 +325,7 @@
     </section>
   </div>
 
+  <script src="./local-data.js"></script>
   <script>
     const PROPERTY = {
       apartmentName: "Mina House Sanremo",
@@ -1076,10 +841,12 @@
       el.classList.toggle("hidden", hidden);
     }
 
+    function cleanLabel(value) { return String(value || "").replace(/^[‍️\p{Extended_Pictographic}\p{Emoji_Presentation}\s]+/u,""); }
+    function displayText(id,value) { return /(?:^label-|title$|-btn$)/.test(id) ? cleanLabel(value) : value; }
     function setText(id, value) {
       const el = document.getElementById(id);
       if (!el) return;
-      el.textContent = value || "";
+      el.textContent = displayText(id,value) || "";
     }
 
     function setTextOrHide(id, value) {
@@ -1098,7 +865,7 @@
     function setTextOrClear(id, value) {
       const el = document.getElementById(id);
       if (!el) return;
-      el.textContent = hasContentValue(value) ? value : "";
+      el.textContent = hasContentValue(value) ? displayText(id,value) : "";
     }
 
     function setInfoItemVisibility(itemId, labelId, valueId, labelText, valueText, noteId, noteText) {
@@ -1161,7 +928,12 @@
     }
 
     function setLanguage(lang) {
+      lang=LANGS.includes(lang)?lang:"it";
       const t = CONTENT[lang] || CONTENT.it;
+      const u=LOCAL.ui;
+      const menu=document.getElementById("languageMenu");menu.value=lang;menu.setAttribute("aria-label",u.lang[lang]);
+      for(const [id,key] of Object.entries({"local-top-link":"cityCta","territory-title":"territory","city-title":"title","city-text":"cityText","city-cta":"cityCta","city-image-note":"illustrative","events-title":"moretitle","events-text":"more"}))setText(id,u[key][lang]);
+      for(const id of ["local-top-link","local-guide-link"])document.getElementById(id).href="./local-guide.html?lang="+lang;
       const coverImage = document.getElementById("cover-image");
       const safeDocuments = PROPERTY.documents || {};
 
@@ -1190,15 +962,16 @@
       setText("whatsapp-btn", t.whatsappBtn);
       setButtonVisibility("whatsapp-btn", PROPERTY.whatsappUrl || "");
 
-      const rulesDoc = getDocumentForLang(safeDocuments.rules, lang);
-      const arrivalDoc = getDocumentForLang(safeDocuments.arrival, lang);
+      const documentLang=lang==="es"?"en":lang;
+      const rulesDoc = getDocumentForLang(safeDocuments.rules, documentLang);
+      const arrivalDoc = getDocumentForLang(safeDocuments.arrival, documentLang);
       const petDoc = getDocumentForLang(safeDocuments.pet, lang);
       const extraDoc = getDocumentForLang(safeDocuments.extra, lang);
 
-      setText("rules-btn", t.rulesBtn);
+      setText("rules-btn", t.rulesBtn+(lang==="es"?" (EN)":""));
       setButtonVisibility("rules-btn", rulesDoc);
 
-      setText("arrival-btn", t.arrivalBtn);
+      setText("arrival-btn", t.arrivalBtn+(lang==="es"?" (EN)":""));
       setButtonVisibility("arrival-btn", arrivalDoc);
 
       setText("pet-btn", t.petBtn);
@@ -1256,38 +1029,6 @@
       renderList("checkout-list", hasCheckoutContent ? t.checkoutList : []);
       setHidden("checkout-card", !hasCheckoutContent);
 
-      const hasRestaurants = hasContentArray(t.restaurantsList);
-      const hasAttractions = hasContentArray(t.attractionsList);
-
-      const suggestionsCard = document.getElementById("suggestions-card");
-      const restaurantsBlock = document.getElementById("restaurants-block");
-      const attractionsBlock = document.getElementById("attractions-block");
-
-      if (hasRestaurants || hasAttractions) {
-        suggestionsCard.classList.remove("hidden");
-        setText("suggestions-title", t.suggestionsTitle);
-
-        if (hasRestaurants) {
-          restaurantsBlock.classList.remove("hidden");
-          setText("restaurants-title", t.restaurantsTitle);
-          renderList("restaurants-list", t.restaurantsList);
-        } else {
-          restaurantsBlock.classList.add("hidden");
-          renderList("restaurants-list", []);
-        }
-
-        if (hasAttractions) {
-          attractionsBlock.classList.remove("hidden");
-          setText("attractions-title", t.attractionsTitle);
-          renderList("attractions-list", t.attractionsList);
-        } else {
-          attractionsBlock.classList.add("hidden");
-          renderList("attractions-list", []);
-        }
-      } else {
-        suggestionsCard.classList.add("hidden");
-      }
-
       const hasUtilityContent = hasContentArray(t.utilityList);
       setTextOrClear("utility-title", hasUtilityContent ? t.utilityTitle : "");
       renderList("utility-list", hasUtilityContent ? t.utilityList : []);
@@ -1298,9 +1039,7 @@
       setText("ecosystem-text", t.ecosystemText);
       setText("ecosystem-btn", t.ecosystemBtn);
 
-      document.querySelectorAll(".lang-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
-      });
+      try {const url=new URL(location.href);url.searchParams.set("lang",lang);if(location.protocol!=="file:")history.replaceState(null,"",url);}catch(e){}
 
       try {
         localStorage.setItem("guestGuideLang", lang);
@@ -1317,13 +1056,13 @@
           const isOpen = toggle.getAttribute("aria-expanded") === "true";
           toggle.setAttribute("aria-expanded", String(!isOpen));
           panel.hidden = isOpen;
+          card.classList.toggle("collapsed",isOpen);
+          toggle.querySelector(".accordion-icon").textContent=isOpen?"+":"−";
         });
       });
     }
 
-    document.querySelectorAll(".lang-btn").forEach(btn => {
-      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
-    });
+    document.getElementById("languageMenu").addEventListener("change",e=>setLanguage(e.target.value));
 
     let savedLang = "it";
     try {
@@ -1331,7 +1070,8 @@
     } catch (e) {}
 
     setupAccordions();
-    setLanguage(savedLang);
+    const requestedLang=new URLSearchParams(location.search).get("lang");
+    setLanguage(LANGS.includes(requestedLang)?requestedLang:savedLang);
   </script>
 </body>
 </html>
